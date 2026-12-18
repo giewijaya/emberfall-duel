@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a dueling card game of the Four Courts</title>
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="embers" width="1280" height="720"></canvas>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen">
+    <div class="title-courts" id="title-courts"></div>
+    <h1 class="game-logo">EMBERFALL<span>DUEL</span></h1>
+    <p class="tagline">Out-duel the five Keepers of the Four Courts.<br>
+      Read their intent. Guard the blow. Strike on resonance.</p>
+    <div class="title-cards" id="title-cards"></div>
+    <div class="title-buttons">
+      <button id="btn-start" class="big-btn gold">⚔&nbsp; Begin the Duel</button>
+      <button id="btn-how" class="big-btn">How to Play</button>
+      <button id="btn-seed" class="big-btn small">Seed: <span id="seed-label">random</span></button>
+    </div>
+    <p class="title-foot">Mouse or keys 1–6 to play a card · Space ends your turn · M mutes · H help</p>
+  </section>
+
+  <!-- ============ DUEL TABLE ============ -->
+  <section id="screen-table" class="screen hidden">
+    <header id="topbar">
+      <div class="brand">◆ EMBERFALL DUEL</div>
+      <div class="keeper-progress" id="keeper-progress"></div>
+      <div class="top-stats">
+        <span class="stat" title="Score">★ <b id="stat-score">0</b></span>
+        <span class="stat" title="Gold">● <b id="stat-gold">0</b></span>
+        <span class="stat" title="Turn">Turn <b id="stat-turn">1</b></span>
+      </div>
+      <div class="top-buttons">
+        <button id="btn-help" title="How to play (H)">?</button>
+        <button id="btn-mute" title="Sound (M)">♪</button>
+        <button id="btn-restart" title="Restart run (R)">↻</button>
+      </div>
+    </header>
+
+    <div id="opponent-zone">
+      <div class="combatant" id="opponent-card">
+        <div class="portrait" id="opponent-portrait"></div>
+        <div class="combatant-info">
+          <div class="combatant-name" id="opponent-name">Keeper</div>
+          <div class="combatant-title" id="opponent-title"></div>
+          <div class="hp-bar"><div class="hp-fill enemy" id="opponent-hp-fill"></div>
+            <span class="hp-text" id="opponent-hp-text"></span></div>
+          <div class="chips" id="opponent-chips"></div>
+        </div>
+      </div>
+      <div id="intent-banner"></div>
+      <div id="opponent-hand" title="The Keeper's hand"></div>
+    </div>
+
+    <div id="battlefield">
+      <div id="resonance" title="Court Resonance: your second card of a court this turn gains +2 power. Play all four courts for Grand Harmony!"></div>
+      <div id="played-row"></div>
+      <div id="deck-panel"></div>
+      <div id="log-line"></div>
+    </div>
+
+    <div id="player-zone">
+      <div class="pile" id="draw-pile" title="Draw pile"></div>
+      <div class="combatant" id="player-card">
+        <div class="portrait" id="player-portrait"></div>
+        <div class="combatant-info">
+          <div class="combatant-name">You — Ashen Challenger</div>
+          <div class="hp-bar"><div class="hp-fill" id="player-hp-fill"></div>
+            <span class="hp-text" id="player-hp-text"></span></div>
+          <div class="chips" id="player-chips"></div>
+          <div id="energy-orbs" title="Energy: cards cost energy to play"></div>
+        </div>
+      </div>
+      <div id="hand"></div>
+      <div class="pile" id="discard-pile" title="Discard pile"></div>
+      <button id="btn-end-turn">END<br>TURN<span>Space</span></button>
+    </div>
+  </section>
+
+  <!-- ============ DRAFT / VICTORY / DEFEAT ============ -->
+  <section id="screen-draft" class="screen hidden">
+    <h2 class="screen-title gold-text" id="draft-title">DUEL WON!</h2>
+    <p class="screen-sub" id="draft-sub"></p>
+    <div class="draft-cards" id="draft-cards"></div>
+    <button id="btn-skip-draft" class="big-btn small">Skip — heal 4 instead</button>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <div id="end-art"></div>
+    <h2 class="screen-title" id="end-title">VICTORY</h2>
+    <p class="screen-sub" id="end-sub"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="title-buttons">
+      <button id="btn-again" class="big-btn gold">⚔&nbsp; Duel Again</button>
+      <button id="btn-to-title" class="big-btn">Title Screen</button>
+    </div>
+  </section>
+
+  <!-- ============ HELP OVERLAY ============ -->
+  <div id="help-overlay" class="hidden">
+    <div class="help-panel">
+      <h2>How to Play Emberfall Duel</h2>
+      <div class="help-grid">
+        <div><h3>⚔ The duel</h3><p>Beat five Keepers in a row. Each turn you draw to 5 cards and gain 3 energy. Click a card (or press 1–6) to play it; Space ends your turn.</p></div>
+        <div><h3>👁 Read the intent</h3><p>The banner shows exactly what the Keeper will do next — strike, guard, charge or hex. Guard before a big strike, strike before they guard.</p></div>
+        <div><h3>◆ Court Resonance</h3><p>Your <b>second</b> card of the same court in one turn gains <b>+2 power</b>. Play all <b>four courts</b> in one turn for <b>Grand Harmony</b>: 8 damage and draw 2.</p></div>
+        <div><h3>🛡 Shield &amp; status</h3><p>Shield absorbs damage and fades at the start of your next turn. <b>Burn</b> and <b>Poison</b> tick every turn; <b>Weaken</b> blunts the Keeper's next strike.</p></div>
+        <div><h3>🃏 Draft &amp; grow</h3><p>Win a duel to draft 1 of 3 new cards into your deck and heal. Lose, and the run ends — your score is your legacy.</p></div>
+        <div><h3>⌨ Keys</h3><p>1–6 play card · Space end turn · H help · M mute · R restart run.</p></div>
+      </div>
+      <button id="btn-close-help" class="big-btn gold">Back to the Duel</button>
+    </div>
+  </div>
+
+  <div id="floaters"></div>
+  <div id="banner-flash" class="hidden"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

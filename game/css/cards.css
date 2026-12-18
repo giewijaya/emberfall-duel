@@ -1,0 +1,72 @@
+/* Emberfall Duel — the cards themselves: hand fan, court colours, card faces. */
+#hand {
+  position: absolute; left: 704px; bottom: 28px; transform: translateX(-50%);
+  display: flex; justify-content: center; align-items: flex-end; z-index: 20;
+}
+.card {
+  position: relative; width: 154px; height: 218px; flex: none; margin-left: -24px;
+  border-radius: 14px; padding: 9px 10px 8px; cursor: pointer;
+  border: 2.5px solid var(--court); color: #f7ecd4;
+  background: linear-gradient(172deg, var(--court-deep) 0%, #221138 46%, #170b2b 100%);
+  box-shadow: 0 14px 30px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.14);
+  transform-origin: 50% 115%;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  animation: dealIn .45s cubic-bezier(.2,1.4,.4,1) backwards;
+}
+.card:first-child { margin-left: 0; }
+@keyframes dealIn { from { transform: translate(-260px, 90px) rotate(-24deg) scale(.6); opacity: 0; } }
+.card:hover, .card.focused {
+  transform: translateY(-44px) scale(1.14) rotate(0deg) !important; z-index: 40;
+  box-shadow: 0 26px 44px rgba(0,0,0,.75), 0 0 26px var(--court);
+}
+.card.unaffordable { filter: grayscale(.75) brightness(.62); }
+.card.unaffordable:hover { filter: grayscale(.4) brightness(.8); }
+.card.resonant::after {
+  content: "RESONANCE +2"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--court); color: #1a0d22; font-size: 10.5px; font-weight: 900;
+  letter-spacing: 1.2px; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+.card .cost {
+  position: absolute; top: -11px; left: -11px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 20px; font-weight: 900; color: #4a2403;
+  background: radial-gradient(circle at 35% 30%, #fff6d8, #ffc95e 58%, #e08a1c);
+  border: 2.5px solid #ffeec2; box-shadow: 0 5px 14px rgba(0,0,0,.6); z-index: 3;
+}
+.card .court-tag {
+  position: absolute; top: 8px; right: 9px; font-size: 11px; font-weight: 900;
+  letter-spacing: 1.4px; color: var(--court); text-transform: uppercase;
+}
+.card .card-name { font-size: 16.5px; font-weight: 900; line-height: 1.12; color: #fff6e0;
+  min-height: 37px; padding: 0 4px 0 30px; text-shadow: 0 2px 5px rgba(0,0,0,.7); }
+.card .art {
+  height: 82px; border-radius: 9px; margin: 3px 0 7px; overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,.35); background: #12081f;
+}
+.card .art svg { display: block; width: 100%; height: 100%; }
+.card .type-line { font-size: 11px; letter-spacing: 1.6px; font-weight: 800;
+  color: var(--court); text-transform: uppercase; margin-bottom: 3px; }
+.card .rules { font-size: 13px; line-height: 1.32; color: #efe3c8; }
+.card .rules b { color: #ffd98a; }
+.card .power-badge {
+  position: absolute; right: -9px; bottom: -9px; min-width: 44px; height: 44px; padding: 0 6px;
+  border-radius: 13px; display: grid; place-items: center; font-size: 22px; font-weight: 900;
+  color: #fff; background: linear-gradient(180deg, var(--court), var(--court-deep));
+  border: 2.5px solid rgba(255,255,255,.75); box-shadow: 0 6px 16px rgba(0,0,0,.6); z-index: 3;
+}
+.card .key-hint {
+  position: absolute; left: 8px; bottom: 7px; font-size: 11px; font-weight: 800;
+  color: rgba(255,243,218,.75); border: 1px solid rgba(255,243,218,.4);
+  border-radius: 5px; padding: 0 5px; background: rgba(0,0,0,.35);
+}
+.card.playing { transition: transform .34s ease, opacity .34s ease;
+  transform: translateY(-190px) scale(.82) rotate(-4deg) !important; opacity: 0; z-index: 50; }
+
+/* court palettes — told apart by colour AND glyph shape */
+.court-ember { --court: #ff7a3c; --court-deep: #6e2410; }
+.court-tide  { --court: #3fb6e8; --court-deep: #0f3d5e; }
+.court-thorn { --court: #7ac74f; --court-deep: #24470f; }
+.court-star  { --court: #c99aff; --court-deep: #3d1e6e; }
+
+body.no-anim .card { animation: none !important; }
+body.no-anim .title-cards .card { animation: none !important; }
